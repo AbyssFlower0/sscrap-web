@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
   <title>Sscrap</title>
   <style>
-    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #000; }
+    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #070a12; }
     body { touch-action: none; }
     #canvas { display: block; width: 100%; height: 100%; }
     #canvas:focus { outline: none; }
@@ -13,31 +13,18 @@
       position: fixed;
       inset: 0;
       z-index: 2;
-      background: #1d2d41;
+      background: #070a12;
       opacity: 1;
-      transition: opacity 700ms ease-in-out;
+      transition: opacity 300ms ease-in-out;
     }
     #loading.done { opacity: 0; pointer-events: none; }
-    #loading-stage {
+    #loading-art {
       position: absolute;
       width: min(100vw, 177.777778vh);
       height: min(100vh, 56.25vw);
       left: 50%;
       top: 50%;
       transform: translate(-50%, -50%);
-    }
-    #loading-logo {
-      position: absolute;
-      left: 27.5%; /* 176 / 640: same as title.gd LOGO_ORIGIN.x */
-      top: 17.777778%; /* 64 / 360: same as title.gd LOGO_ORIGIN.y */
-      width: 45%; /* 288 / 640 */
-      height: 22.222222%; /* 80 / 360 */
-    }
-    #loading-logo img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
       image-rendering: pixelated;
     }
     #loading-error {
@@ -63,13 +50,7 @@
 <body>
   <canvas id="canvas">Your browser does not support the canvas tag.</canvas>
   <div id="loading" role="status" aria-label="게임을 불러오는 중">
-    <div id="loading-stage">
-      <div id="loading-logo" aria-hidden="true">
-        <img src="logo-s-first.png" alt="">
-        <img src="logo-s-reactive.png" alt="">
-        <img src="logo-crap.png" alt="">
-      </div>
-    </div>
+    <img id="loading-art" src="studio-last-piece-splash-640x360.png" alt="">
     <div id="loading-error"></div>
   </div>
   <script src="index.js"></script>
@@ -86,11 +67,11 @@
     if (missing.length) {
       fail('This browser cannot run the game: ' + missing.join(', '));
     } else {
-      new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":53624784,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}).startGame().then(() => {
+      new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":53750044,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}).startGame().then(() => {
         // Let the first title frame reach the canvas before revealing it.
         requestAnimationFrame(() => requestAnimationFrame(() => {
           overlay.classList.add('done');
-          window.setTimeout(() => overlay.remove(), 750);
+          window.setTimeout(() => overlay.remove(), 350);
         }));
       }, fail);
     }
