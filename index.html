@@ -26,11 +26,11 @@
     }
     #loading-art {
       position: absolute;
-      left: 45%; /* 288 / 640: same rectangle as studio_intro.gd */
-      top: 33.888888889%; /* 122 / 360 */
-      width: 10%;
-      height: 17.777777778%;
-      background: url('studio-last-piece-snap-sheet.png') 0 0 / 800% 100% no-repeat;
+      left: 44.375%; /* 284 / 640: padded frame shared with studio_intro.gd */
+      top: 32.777777778%; /* 118 / 360 */
+      width: 11.25%;
+      height: 20%;
+      background: url('studio-intro-aligned-sheet.png') 0 0 / 800% 100% no-repeat;
       image-rendering: pixelated;
     }
     #loading-error {
@@ -80,7 +80,7 @@
     if (missing.length) {
       fail('This browser cannot run the game: ' + missing.join(', '));
     } else {
-      new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":53750460,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}).startGame().then(() => {
+      new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":53787536,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}).startGame().then(() => {
         engineStarted = true;
         window.sscrapRevealStudio();
       }, fail);
